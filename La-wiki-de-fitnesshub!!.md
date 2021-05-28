@@ -105,6 +105,12 @@ int Menu(){
 	}
 }
 ```
+El menu se vería de la siguiente manera una vez dentro del programa
+
+![](https://github.com/aigora/twIQ_2021-fitnesshub/blob/master/Images/MenuPrincipal.PNG)
+
+
+
 *(No está el código completo, solo lo que creo que es lo mas relevante) La opción 1, lo primero que hace es confirmar con el usuario haya elegido la opción correcta, y si este es el caso, se pide el nombre y el DNI. A continuación, el DNI se comprueba con los almacenados en la base de datos para comprobar que este no este almacenado ya, y en ese caso, se notifica a el usuario.
 En caso de no estar registrado, se pregunta el tipo de cliente que quiere ser, si normal o _VIP_ y se le da la bienvenida al gimnasio.
 ```	
