@@ -113,12 +113,7 @@ El menu se vería de la siguiente manera una vez dentro del programa
 
 *(No está el código completo, solo lo que creo que es lo mas relevante) La opción 1, lo primero que hace es confirmar con el usuario haya elegido la opción correcta, y si este es el caso, se pide el nombre y el DNI. A continuación, el DNI se comprueba con los almacenados en la base de datos para comprobar que este no este almacenado ya, y en ese caso, se notifica a el usuario.
 En caso de no estar registrado, se pregunta el tipo de cliente que quiere ser, si normal o _VIP_ y se le da la bienvenida al gimnasio.
-```	
-		system("cls");
-		printf("Bienvenido, usted ha seleccionado 'Dar de Alta'\n");
-		printf("¿Desea continuar? (En caso afirmativo pulse 1, en caso negativo pulse 0)\n");
-		scanf ("%d", &num);
-		
+```		
 		if (num == 1){	
 		
 			system("cls");	
@@ -197,6 +192,10 @@ if (n2==1){
 		remove("basedatos.txt");
 		rename("auxiliar.txt", "basedatos.txt");
 ```
+La segunda opción,la cual es utilizada para dar de baja a los clientes, vista desde el programa:
+![](https://github.com/aigora/twIQ_2021-fitnesshub/blob/master/Images/Opcion2.PNG)
+
+
 * (No está el código completo, solo lo que creo que es lo mas relevante)En la opción 3,se pide al usuario el DNI con el que se inscribió, como en la opción 2.Una vez encontrado en la base de datos, se pide al usuario los nuevos datos, como el nombre, DNI, o el tipo de cliente, y estos datos sustituirán a los antiguos asociados al DNI introducido, todo esto gracias al uso de un fichero auxiliar.
 ```
 printf("Por favor introduzca el DNI con el que se inscribió:\n");
@@ -246,6 +245,10 @@ printf("Por favor introduzca el DNI con el que se inscribió:\n");
 		remove("basedatos.txt");
 		rename("auxiliar.txt", "basedatos.txt");
 ```
+La opción 'Modificar Datos':
+
+![](https://github.com/aigora/twIQ_2021-fitnesshub/blob/master/Images/Opcion3.PNG)
+
 * La cuarta y ultima opción, donde se pide al usuario el DNI, y con él, tras buscarlo en la base de datos, imprimir los datos asociados a dicho DNI. Acto seguido se pregunta al usuario si quiere modificar los datos, donde en caso afirmativo se iniciaría la opción 3, y en caso negativo, se le preguntaría, como en el resto de opciones, si quiere continuar usando el programa con un llamamiento a la función _Menu_, o salir.
 ```
 if (n4==1){
@@ -285,4 +288,21 @@ if (n4==1){
 			}
 
 ```
+
+La cuarta y ultima opción,la cual,aparte de dejarte ver los datos,te permite modificarlos si es lo que se quiere:
+![](https://github.com/aigora/twIQ_2021-fitnesshub/blob/master/Images/Opcion4.PNG)
+
+* La pregunta de confirmación que se realiza siempre que se elige una opción, para que en caso de haberse confundido, poder dar marcha atrás.
+
+```
+system("cls");
+		printf("Bienvenido, usted ha seleccionado 'Dar de Alta'\n");
+		printf("¿Desea continuar? (En caso afirmativo pulse 1, en caso negativo pulse 0)\n");
+		scanf ("%d", &num);
+```
+
+Dentro del programa,se vería asi:
+
+![](https://github.com/aigora/twIQ_2021-fitnesshub/blob/master/Images/PantallaConfirmac%C3%B3n.PNG)
+
  * Finalmente si el usuario escoge la opción 0 de la función _Menu_ el programa finalizará.
