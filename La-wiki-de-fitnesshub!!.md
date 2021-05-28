@@ -1,11 +1,11 @@
-El objetivo inicial del proyecto era crear un programa que pudiese ser utilizado en cualquier gimnasio como base de datos. En este programa se podría realizar distintas acciones como en cualquier otro programa profesional para este fin, entre los que se encuentran dar de alta o baja a los clientes, consultar los datos almacenados, o modificar estos datos, sin tener que eliminarlos y rehacerlos, en caso de necesidad.El programa lo hemos realizado de la siguiente manera:
-* Lo primero fueron las librerías,donde la unica que se sale un poco de lo normal es la <locale.h>,la cual daremos uso y explicaremos mas adelante.
+El objetivo inicial del proyecto era crear un programa que pudiese ser utilizado en cualquier gimnasio como base de datos. En este programa se podría realizar distintas acciones como en cualquier otro programa profesional para este fin, entre los que se encuentran dar de alta o baja a los clientes, consultar los datos almacenados, o modificar estos datos, sin tener que eliminarlos y rehacerlos, en caso de necesidad. El programa lo hemos realizado de la siguiente manera:
+* Lo primero fueron las librerías, donde la única que se sale un poco de lo normal es la <locale.h>,la cual daremos uso y explicaremos mas adelante.
 ```
 #include <stdio.h>
 #include <string.h>
 #include <locale.h>
 ```
- * Una simple estructura donde recogemos los datos de los socios,como el nombre,el DNI,o el tipo de cliente que es.
+ * Una simple estructura donde recogemos los datos de los socios, como el nombre, el DNI, o el tipo de cliente que es.
 ```
 struct socio {
 	char nom[100];
@@ -13,7 +13,7 @@ struct socio {
 	int tipo;	
 };    
 ```
-* El _main_,donde establecemos el idioma a español,para asi poder poner la ñ,acentos... y donde inicializamos la función _searchfile_,que es el buscador de archivos,y el menu de nuestro programa. 
+* En la función _main_, establecemos el idioma a español gracias al setlocole, para así poder poner la ñ, acentos... y donde inicializamos la función _searchfile_, que es el buscador de archivos, y _menu_ donde se realiza el menú de nuestro programa. 
 ```
 int main ()
 {
@@ -23,7 +23,7 @@ int main ()
 		
 }
 ```
-* La función del buscador de archivo,donde busca el archivo _"basededatos.txt"_,y en caso de no encontrarlo,crea el mismo uno a traves de la funcion _createfile_.Si lo ha encontrado,lo cierra.
+* La función del buscador de archivo encargada de buscar el archivo _"basededatos.txt"_ y en caso de no encontrarlo, crea él mismo uno a través de la función _createfile_. Si lo ha encontrado, lo cierra.
 ```
 int searchfile(){
 	FILE * archivo;
@@ -38,7 +38,7 @@ int searchfile(){
 	}
 } 
 ```
-* La función createfile usada antes,la cual es la encargada de crear el fichero.
+* La función createfile usada antes, es la encargada de crear el fichero.
 ```
 int createfile(){
 	FILE * archivo; 
@@ -46,7 +46,7 @@ int createfile(){
 	fclose(archivo);
 }
 ```
-* El buscador, el cual busca el cliente deseado a través de su DNI. Este primero abre el archivo _"basededatos.txt"_ y va leyendo el fichero, comparando con el _"strcmp"_ el DNI introducido por el usuario, con los almacenados en la base de datos, hasta localizarlo.
+* El buscador busca el cliente deseado a través de su DNI. Este primero abre el archivo _"basededatos.txt"_ y va leyendo el fichero, y al final compara gracias al _"strcmp"_, el DNI introducido por el usuario con los almacenados en la base de datos hasta localizarlo.
 ```
 int buscador(char DNIrecibido[20]){
 	struct socio socio;
@@ -67,7 +67,7 @@ int buscador(char DNIrecibido[20]){
 	
 }
 ```
-* Nuestro menu principal, lo primero que se ve al iniciar el programa,donde se muestran las distintas opciones que se puedem elegir,entre dar de alta o baja a un cliente,modificar datos, ver los datos almacenados, o salir.
+* En nuestro menú principal, lo primero que se ve al iniciar el programa, se muestran las distintas opciones que se pueden elegir: dar de alta o baja a un cliente, modificar datos, ver los datos almacenados, o salir, y en cada uno de los casos haciendo una llamada a la función correspondiente de dicha opción. En cambio si el usuario introduce un elemento diferente al menú, se le pedirá repetir la elección de la opción.
 ```
 int Menu(){
 	int opcion;
@@ -102,8 +102,8 @@ int Menu(){
 	}
 }
 ```
-*(No está el código completo, solo lo que creo que es lo mas relevante) La opción 1.Lo primero que se hace es confirmar con el usuario que es la opción correcta, y si este es el caso,se pide el nombre y el DNI.A continuación, el DNI se comprueba con los almacenados en la base de datos para comprobar que este no este almacenado ya,y en ese caso,se notifica a el usuario.
-En caso de no estar registrado, se pregunta el tipo de cliente que quiere ser,si normal o _VIP_ y se le dala bienvenida al gimnasio.
+*(No está el código completo, solo lo que creo que es lo mas relevante) La opción 1, lo primero que hace es confirmar con el usuario haya elegido la opción correcta, y si este es el caso, se pide el nombre y el DNI. A continuación, el DNI se comprueba con los almacenados en la base de datos para comprobar que este no este almacenado ya, y en ese caso, se notifica a el usuario.
+En caso de no estar registrado, se pregunta el tipo de cliente que quiere ser, si normal o _VIP_ y se le da la bienvenida al gimnasio.
 ```	
 		system("cls");
 		printf("Bienvenido, usted ha seleccionado 'Dar de Alta'\n");
@@ -152,7 +152,7 @@ En caso de no estar registrado, se pregunta el tipo de cliente que quiere ser,si
 					
 	
 ```
-* (No está el código completo, solo lo que creo que es lo mas relevante).En la opcion 2,lo primero que se hace,como en todas las demás opciones,es confirmar que esta es la opción correcta con el usuario.En esta opción, se pide el DNI utilizado por el usuario para inscribirse,y este es comparado con los almacenados en la base de datos,y borra todos los datos asociados a ese DNI.
+* (No está el código completo, solo lo que creo que es lo mas relevante). En la opción 2,lo primero que se hace, como en todas las demás opciones, es confirmar que el usuario haya puesto la opción correcta. Dentro de esta función, se pide el DNI utilizado por el usuario para inscribirse, y este es comparado con los almacenados en la base de datos, y para borrar dicho usuario lo que hace es pasar dicha información a un fichero auxiliar y así no aparecer en la base de datos.
 ```
 if (n2==1){
 		printf("Por favor introduzca el DNI con el que se inscribió:\n");
@@ -181,7 +181,7 @@ if (n2==1){
 		remove("basedatos.txt");
 		rename("auxiliar.txt", "basedatos.txt");
 ```
-* (No está el código completo, solo lo que creo que es lo mas relevante)En la opcion 3,se pide al usuario el DNI con el que se inscribió,como en la opción 2.Una vez encontrado en la base de datos,se pide al usuario los nuevos datos,como el nombre,DNI,o el tipo de cliente,y estos datos sustituirán a los antiguos datos asociados al DNI introducido.
+* (No está el código completo, solo lo que creo que es lo mas relevante)En la opción 3,se pide al usuario el DNI con el que se inscribió, como en la opción 2.Una vez encontrado en la base de datos, se pide al usuario los nuevos datos, como el nombre, DNI, o el tipo de cliente, y estos datos sustituirán a los antiguos asociados al DNI introducido, todo esto gracias al uso de un fichero auxiliar.
 ```
 printf("Por favor introduzca el DNI con el que se inscribió:\n");
 			scanf("%s", DNIrecibido);
@@ -230,7 +230,7 @@ printf("Por favor introduzca el DNI con el que se inscribió:\n");
 		remove("basedatos.txt");
 		rename("auxiliar.txt", "basedatos.txt");
 ```
-* La cuarta y ultima opción,donde se pide al usuario el DNI, y con el, tras buscarlo en la base de datos, imprimir los datos asociados a dicho DNI.Acto seguido se pregunta al usuario si quiere modificar los datos,donde en caso afirmativo se iniciaría la opción 3,y en caso negativo, se le preguntaría, como en el resto de opciones, si quiere continuar usando el programa,o salir.
+* La cuarta y ultima opción, donde se pide al usuario el DNI, y con él, tras buscarlo en la base de datos, imprimir los datos asociados a dicho DNI. Acto seguido se pregunta al usuario si quiere modificar los datos, donde en caso afirmativo se iniciaría la opción 3, y en caso negativo, se le preguntaría, como en el resto de opciones, si quiere continuar usando el programa con un llamamiento a la función _Menu_, o salir.
 ```
 if (n4==1){
 			printf("Por favor introduzca el DNI con el que se inscribió:\n");
