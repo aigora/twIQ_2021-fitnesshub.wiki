@@ -152,6 +152,13 @@ En caso de no estar registrado, se pregunta el tipo de cliente que quiere ser, s
 					
 	
 ```
+Todo este código,el cual puede parecer muy complejo a simple vista,es mas sencillo de lo que parece, y así se ve dentro del programa:
+
+![](https://github.com/aigora/twIQ_2021-fitnesshub/blob/master/Images/Opcion1.PNG)
+
+
+
+
 * (No está el código completo, solo lo que creo que es lo mas relevante). En la opción 2,lo primero que se hace, como en todas las demás opciones, es confirmar que el usuario haya puesto la opción correcta. Dentro de esta función, se pide el DNI utilizado por el usuario para inscribirse, y este es comparado con los almacenados en la base de datos, y para borrar dicho usuario lo que hace es pasar dicha información a un fichero auxiliar y así no aparecer en la base de datos.
 ```
 if (n2==1){
